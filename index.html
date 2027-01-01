@@ -358,15 +358,19 @@
       text-shadow: 0 1px 0 rgba(255,255,255,0.4);
     }
 
-    /* Smooth 60fps mobile / older device optimizations (e.g., Samsung A51) */
-    #map-container, #nusantara-svg, #zoom-root {
-      transform: translate3d(0, 0, 0);
-      -webkit-transform: translate3d(0, 0, 0);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    /* Smooth pan/zoom & cursor drag (do NOT apply CSS translate3d to SVG #zoom-root!) */
+    #map-container {
+      touch-action: none;
     }
-    #zoom-root {
-      will-change: transform;
+    #nusantara-svg {
+      cursor: grab;
+      touch-action: none;
+    }
+    #nusantara-svg:active {
+      cursor: grabbing;
+    }
+    .province-path {
+      pointer-events: all;
     }
     .city-landmark-anim, .floating-island, .owner-badge-float, .pawn-3d-body {
       will-change: transform;
@@ -1366,6 +1370,7 @@
         .attr('d', pathGen)
         .attr('fill', 'transparent')
         .attr('fill-opacity', 0.01)
+        .attr('pointer-events', 'all')
         .attr('stroke', 'none')
         .attr('stroke-opacity', 0)
         .attr('stroke-width', 0)
@@ -1381,8 +1386,9 @@
           d3.select('#hover-prov-tint')
             .attr('d', dStr)
             .attr('fill', tintColor)
-            .attr('fill-opacity', owner ? 0.22 : 0.14)
-            .attr('stroke', owner ? '#ffffff' : '#fef08a');
+            .attr('fill-opacity', owner ? 0.34 : 0.26)
+            .attr('stroke', owner ? '#ffffff' : '#fde047')
+            .attr('stroke-width', 2.6);
           d3.select('#province-pop-layer').classed('active', true);
           if (node) d3.select(`#node-pin-${node.id} .cap-dot`).attr('stroke', '#facc15').attr('stroke-width', 3);
           showTooltip(event, d.properties.PROVINSI, node);
