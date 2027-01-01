@@ -1,4 +1,4 @@
-const CACHE_NAME = 'djoeragan-noesantara-full-v2';
+const CACHE_NAME = 'djoeragan-noesantara-full-v3';
 const ASSETS = [
   './',
   './index.html',
